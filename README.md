@@ -1,11 +1,19 @@
-<div align="center">
+# Swap fee calculator
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+A dependency-free JavaScript utility for calculating swap fees in integer token
+units. It calculates the fee from the input amount, then returns the remaining
+amount available to swap.
 
-  <h1>Built with AI Studio</h2>
+```js
+import { calculateSwapFee } from "./src/swap-fee.js";
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+const quote = calculateSwapFee(100_000n, 30); // 30 bps = 0.3%
+// { amountIn: 100000n, feeAmount: 300n, amountAfterFee: 99700n }
+```
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+`amountIn` must be a non-negative `bigint` in the token's smallest unit.
+`feeBps` must be an integer from 0 to 10,000 (100%); 100 bps equals 1%.
+Fractional fee units are rounded down. The utility only calculates the fee; it
+does not execute swaps, handle token decimals, or transfer collected fees.
 
-</div>
+Run the tests with `npm test`.
